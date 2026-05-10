@@ -1,0 +1,24 @@
+{
+  "name": "saucedemo-automation",
+  "version": "1.0.0",
+  "description": "Playwright automation tests for SauceDemo website with Allure reporting",
+  "scripts": {
+    "test": "playwright test",
+    "test:q1": "playwright test tests/q1_locked_user.spec.js",
+    "test:q2": "playwright test tests/q2_standard_user.spec.js",
+    "test:q3": "playwright test tests/q3_performance_user.spec.js",
+    "test:all": "playwright test tests/q1_locked_user.spec.js tests/q2_standard_user.spec.js tests/q3_performance_user.spec.js",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report",
+    "allure:serve": "allure serve allure-results",
+    "report": "npm run allure:generate && npm run allure:open"
+  },
+  "dependencies": {
+    "@playwright/test": "^1.44.0",
+    "allure-playwright": "^3.0.0",
+    "allure-js-commons": "^3.0.0"
+  },
+  "devDependencies": {
+    "allure-commandline": "^2.29.0"
+  }
+}
